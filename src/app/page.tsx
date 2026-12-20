@@ -1,84 +1,69 @@
 "use client";
 
-import React, { useState, useRef } from "react";
-import { motion, useScroll, useTransform, useSpring } from "framer-motion";
+import React, { useState } from "react";
+import { motion } from "framer-motion";
 
-export default function ChrisDwyerHome() {
+export default function ChrisDwyerCastingStudio() {
+  const [grade, setGrade] = useState<"tungsten" | "bw">("tungsten");
   const [sent, setSent] = useState(false);
-  const [form, setForm] = useState({ name: "", email: "", session: "Actor Headshots" });
-
-  const heroRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress: hp } = useScroll({ target: heroRef, offset: ["start start", "end end"] });
-  const sh = useSpring(hp, { stiffness: 95, damping: 26 });
-  const fw = useTransform(sh, [0, 0.72], ["38vw", "100vw"]);
-  const fh = useTransform(sh, [0, 0.72], ["58vh", "100vh"]);
-  const sc = useTransform(sh, [0, 1], [1.22, 1]);
-  const fade = useTransform(sh, [0, 0.4], [1, 0]);
-  const capIn = useTransform(sh, [0.58, 0.85], [0, 1]);
-
-  const scRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress: sp } = useScroll({ target: scRef, offset: ["start end", "end start"] });
-  const ss = useSpring(sp, { stiffness: 85, damping: 24 });
-  const lx = useTransform(ss, [0.05, 0.52], [-250, 0]);
-  const lr = useTransform(ss, [0.05, 0.52], [-11, 0]);
-  const rx = useTransform(ss, [0.05, 0.52], [250, 0]);
-  const rr = useTransform(ss, [0.05, 0.52], [11, 0]);
+  const [form, setForm] = useState({ name: "", email: "", type: "Spotlight Actor Headshots" });
 
   return (
-    <div className="min-h-screen bg-[#090909] text-[#F5F5F2]">
-      <header className="fixed top-0 right-0 left-0 z-50 mix-blend-difference">
-        <div className="mx-auto flex max-w-[1440px] items-center justify-between px-6 py-6 text-[11px] uppercase tracking-[0.26em] text-white lg:px-12">
+    <div className="min-h-screen bg-[#090909] text-[#F5F5F2] selection:bg-[#D6A85E] selection:text-[#090909]">
+      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#090909]/92 backdrop-blur-md">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between px-6 py-5 text-[11px] uppercase tracking-[0.26em] lg:px-12">
           <a href="#">Chris Dwyer</a>
-          <a href="#book" className="underline underline-offset-4">Book London Studio</a>
+          <div className="flex items-center gap-4">
+            <button onClick={() => setGrade(grade === "tungsten" ? "bw" : "tungsten")} className="border border-white/20 px-3.5 py-1.5 text-[10px] hover:border-[#D6A85E] hover:text-[#D6A85E]">
+              MODE: {grade === "tungsten" ? "TUNGSTEN COLOUR" : "CASTING B&W"}
+            </button>
+            <a href="#book" className="text-[#D6A85E] underline underline-offset-4">Book London</a>
+          </div>
         </div>
       </header>
 
-      <section ref={heroRef} className="relative h-[240vh]">
-        <div className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden">
-          <motion.div style={{ opacity: fade }} className="pointer-events-none absolute top-24 z-20 text-center">
-            <p className="text-[10px] uppercase tracking-[0.3em] text-[#D6A85E]">LONDON · 18K+ FOLLOWERS · ACTOR &amp; EXECUTIVE PORTRAITS</p>
-            <h1 className="font-serif mt-2 text-4xl sm:text-6xl">Chris Dwyer</h1>
-          </motion.div>
-
-          <motion.div style={{ width: fw, height: fh }} className="relative z-10 min-w-[300px] overflow-hidden bg-black shadow-2xl">
-            <motion.img style={{ scale: sc }} src="/images/editorial.jpg" alt="London editorial portrait" className="h-full w-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20" />
-            <motion.div style={{ opacity: capIn }} className="absolute right-8 bottom-12 left-8 lg:right-14 lg:left-14">
-              <p className="text-[10px] uppercase tracking-[0.3em] text-[#D6A85E]">SPOTLIGHT · CASTING · CORPORATE LONDON</p>
-              <p className="font-serif mt-2 text-4xl sm:text-6xl">Portraits that stop a casting director cold.</p>
-            </motion.div>
-          </motion.div>
-
-          <motion.p style={{ opacity: fade }} className="pointer-events-none absolute bottom-8 text-[10px] uppercase tracking-[0.3em] text-white/50">
-            SCROLL TO EXPAND FRAME ↓
-          </motion.p>
+      {/* Interactive Split Casting Hover Comparison (Unique to Chris Dwyer!) */}
+      <section className="grid min-h-[85vh] lg:grid-cols-2">
+        <div className="group relative overflow-hidden border-b border-white/10 lg:border-r lg:border-b-0">
+          <img
+            src="/images/editorial.jpg"
+            alt="London Actor Casting Portrait"
+            className={`h-full min-h-[52vh] w-full object-cover transition duration-700 group-hover:scale-105 ${grade === "bw" ? "grayscale contrast-125" : ""}`}
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent" />
+          <div className="absolute right-8 bottom-10 left-8">
+            <p className="text-[10px] uppercase tracking-[0.3em] text-[#D6A85E]">01 / @CDHEADSHOTS</p>
+            <h1 className="font-serif mt-2 text-4xl sm:text-5xl">Actor &amp; Spotlight Headshots</h1>
+            <p className="mt-2 max-w-md text-xs leading-relaxed text-white/70">
+              Cinematic depth, natural eyes, and 4 distinct casting looks tailored to drama, film, and West End briefs.
+            </p>
+          </div>
         </div>
-      </section>
 
-      <section ref={scRef} className="overflow-hidden border-y border-white/10 bg-[#111112] py-28 lg:py-40">
-        <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
-          <p className="text-[10px] uppercase tracking-[0.3em] text-[#D6A85E]">@CHRISDWYERPHOTO_ · @CDHEADSHOTS</p>
-          <h2 className="font-serif mt-3 mb-14 text-4xl sm:text-6xl">Actor &amp; Executive Sessions</h2>
-          <div className="grid gap-10 md:grid-cols-2">
-            <motion.div style={{ x: lx, rotate: lr }} className="bg-[#090909] p-3 shadow-2xl">
-              <img src="/images/hero.jpg" alt="Executive studio portrait London" className="aspect-[4/3] w-full object-cover" />
-              <p className="mt-3 text-[10px] uppercase tracking-[0.24em] text-white/55">01 / EXECUTIVE &amp; FOUNDER HEADSHOTS</p>
-            </motion.div>
-            <motion.div style={{ x: rx, rotate: rr }} className="bg-[#090909] p-3 shadow-2xl">
-              <img src="/images/editorial.jpg" alt="Editorial actor portrait" className="aspect-[4/3] w-full object-cover" />
-              <p className="mt-3 text-[10px] uppercase tracking-[0.24em] text-white/55">02 / CASTING &amp; EDITORIAL PORTRAITURE</p>
-            </motion.div>
+        <div className="group relative overflow-hidden">
+          <img
+            src="/images/hero.jpg"
+            alt="London Executive & Founder Portrait"
+            className={`h-full min-h-[52vh] w-full object-cover transition duration-700 group-hover:scale-105 ${grade === "bw" ? "grayscale contrast-125" : ""}`}
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent" />
+          <div className="absolute right-8 bottom-10 left-8">
+            <p className="text-[10px] uppercase tracking-[0.3em] text-[#D6A85E]">02 / @CHRISDWYERPHOTO_ (18K+)</p>
+            <h2 className="font-serif mt-2 text-4xl sm:text-5xl">Executive &amp; Editorial Portraits</h2>
+            <p className="mt-2 max-w-md text-xs leading-relaxed text-white/70">
+              Press-ready portraits for London founders, authors, musicians, and creative directors — never stiff corporate stock.
+            </p>
           </div>
         </div>
       </section>
 
-      <section id="book" className="py-24 lg:py-32">
+      <section id="book" className="border-t border-white/10 py-24">
         <div className="mx-auto max-w-3xl px-6">
-          <p className="text-[10px] uppercase tracking-[0.28em] text-[#D6A85E]">CHRISDWYERP@GMAIL.COM · LONDON</p>
+          <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} className="text-[10px] uppercase tracking-[0.28em] text-[#D6A85E]">
+            CHRISDWYERP@GMAIL.COM · LONDON STUDIO
+          </motion.p>
           <h2 className="font-serif mt-3 text-4xl sm:text-5xl">Book a London Session</h2>
-          {sent ? (
-            <p className="font-serif mt-8 border-t border-[#D6A85E] pt-6 text-2xl italic">Received, {form.name}. Chris will reply to {form.email} with studio slots.</p>
-          ) : (
+          {sent ? <p className="font-serif mt-8 border-t border-[#D6A85E] pt-6 text-2xl italic">Received, {form.name}. Chris will reply to {form.email} with upcoming London studio slots.</p> : (
             <form onSubmit={(e) => { e.preventDefault(); setSent(true); }} className="mt-10 grid gap-8 sm:grid-cols-2">
               <input required type="text" placeholder="Your name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="border-b border-white/25 bg-transparent pb-3 text-sm text-white outline-none focus:border-[#D6A85E]" />
               <input required type="email" placeholder="Email address" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="border-b border-white/25 bg-transparent pb-3 text-sm text-white outline-none focus:border-[#D6A85E]" />
